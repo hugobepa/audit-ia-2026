@@ -1,0 +1,19 @@
+# Python virtual environment
+scripts/venv/
+**/__pycache__/
+*.pyc
+
+# Sensitive environment files
+scripts/.env
+.env
+.env.local
+*.key
+*.pem
+
+# Generated outputs that may contain sensitive or bulky data
+.result/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*.log
