@@ -1,0 +1,78 @@
+# Resumen Proyecto: audit-ia-2026
+
+Breve y tecnico: stack local-hibrido para auditar SEO y hacer scraping con IA local + API externa, protegiendo secretos para publicar codigo en GitHub sin exponer claves.
+
+## Estado rapido
+
+| Area              | Objetivo                       | Estado  | Nota tecnica                                     |
+| ----------------- | ------------------------------ | ------- | ------------------------------------------------ |
+| Git local         | Versionado sin push automatico | Listo   | Repo local inicializado                          |
+| Seguridad         | Evitar fuga de API keys        | Listo   | `.gitignore` bloquea `.env` y archivos sensibles |
+| Python            | Entorno aislado                | Listo   | `scripts/venv` + `requirements.txt`              |
+| Scraping IA local | HTML -> JSON                   | Listo   | `qwen2.5-coder:7b` via Ollama                    |
+| SEO IA API        | Analisis priorizado            | Listo   | OpenRouter con `deepseek/deepseek-chat`          |
+| Docker apps       | Umami + LibreCrawl             | Parcial | Requiere daemon Docker estable                   |
+
+## Flujo tecnico
+
+1. `auditor_unificado.py` carga variables desde `scripts/.env`.
+2. Descarga HTML de `TARGET_URL` con `requests`.
+3. Extrae metadatos base con BeautifulSoup.
+4. Envía extracto HTML a Ollama (`qwen2.5-coder:7b`) para JSON estructurado.
+5. Envía JSON a OpenRouter (DeepSeek) para recomendaciones SEO.
+6. Guarda historial append-only en `.result/auditorias.json`.
+
+## Seguridad de secretos
+
+- Archivo privado local: `scripts/.env` (IGNORADO por git).
+- Archivo publico de ejemplo: `scripts/.env.template`.
+- Variante legacy publica: `scripts/.env.old`.
+- Regla clave: nunca commitear claves reales.
+
+Ejemplo seguro (template):
+
+```env
+OPENROUTER_API_KEY=YOUR_KEY_HERE
+DEEPSEEK_API_KEY=OPTIONAL_KEY_HERE
+```
+
+## Arbol ASCII (estructura principal)
+
+```
+audit-ia-2026/
+|-- .gitignore
+|-- resumen_proyecto
+|-- .result/
+|-- .manual/
+|-- .vscode/
+|   `-- mcp.json
+|-- scripts/
+|   |-- auditor_unificado.py
+|   |-- requirements.txt
+|   |-- .env           (local, no subir)
+|   |-- .env.template  (publico)
+|   `-- .env.old       (publico)
+|-- umami/             (clonado local)
+|-- librecrawl/        (clonado local)
+`-- crawl4ai/          (clonado local)
+```
+
+## Comandos clave
+
+```powershell
+# Activar entorno
+.\scripts\venv\Scripts\Activate
+
+# Ejecutar auditoria
+python .\scripts\auditor_unificado.py
+
+# Verificar importaciones
+python -c "import crawl4ai, playwright, requests, dotenv, openai; print('OK')"
+```
+
+## Links internos del proyecto
+
+- Config MCP: [.vscode/mcp.json](.vscode/mcp.json)
+- Script principal: [scripts/auditor_unificado.py](scripts/auditor_unificado.py)
+- Plantilla env publica: [scripts/.env.template](scripts/.env.template)
+- Reglas de seguridad: [.gitignore](.gitignore)
