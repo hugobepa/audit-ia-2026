@@ -9,9 +9,15 @@ scripts/.env
 .env.local
 *.key
 *.pem
+*.env
 
 # Generated outputs that may contain sensitive or bulky data
 .result/
+
+# Local cloned upstream projects (do not publish vendored repos)
+umami/
+librecrawl/
+crawl4ai/
 
 # OS / editor
 .DS_Store
