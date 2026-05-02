@@ -1,0 +1,6 @@
+crawl4ai
+playwright
+requests
+python-dotenv
+beautifulsoup4
+openai
