@@ -76,3 +76,7 @@ python -c "import crawl4ai, playwright, requests, dotenv, openai; print('OK')"
 - Script principal: [scripts/auditor_unificado.py](scripts/auditor_unificado.py)
 - Plantilla env publica: [scripts/.env.template](scripts/.env.template)
 - Reglas de seguridad: [.gitignore](.gitignore)
+
+umami
+user: admin
+pasword: umami

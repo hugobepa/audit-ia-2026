@@ -1,0 +1,21 @@
+{
+  // ⚠️ ESTE ARCHIVO ES SOLO UN EJEMPLO - NO ES VÁLIDO PARA VS CODE
+  // La configuración MCP debe estar en: %APPDATA%\Code\User\mcp.json (global)
+  // Este archivo es solo referencia de ejemplo
+  "mcpServers": {
+    // Playwright MCP ya está configurado globalmente en %APPDATA%\Code\User\mcp.json
+    // como "microsoft/playwright-mcp" - NO es necesario duplicarlo aquí
+    "librecrawl-local": {
+      "command": "cmd",
+      "args": ["/c", "start", "http://localhost:5000"]
+    },
+    "umami-local": {
+      "command": "cmd",
+      "args": ["/c", "start", "http://localhost:3001"]
+    },
+    "ollama-local": {
+      "command": "ollama",
+      "args": ["list"]
+    }
+  }
+}

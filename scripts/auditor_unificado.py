@@ -13,7 +13,7 @@ RESULT_DIR = os.path.join(ROOT_DIR, ".result")
 
 
 def load_config() -> dict:
-    load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+    load_dotenv(os.path.join(os.path.dirname(__file__), ".env"), override=True)
     return {
         "openrouter_api_key": os.getenv("OPENROUTER_API_KEY", "").strip(),
         "deepseek_api_key": os.getenv("DEEPSEEK_API_KEY", "").strip(),

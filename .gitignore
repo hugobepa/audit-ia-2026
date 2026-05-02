@@ -23,3 +23,6 @@ crawl4ai/
 .DS_Store
 Thumbs.db
 .vscode/*.log
+
+# Playwright MCP snapshots
+.playwright-mcp/
